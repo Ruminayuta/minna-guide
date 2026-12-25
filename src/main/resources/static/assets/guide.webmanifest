@@ -1,0 +1,11 @@
+{
+  "name": "みんなで育てる説明書",
+  "short_name": "育てる説明書",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffeff",
+  "theme_color": "#633dbb",
+  "icons": [{"src":"/assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

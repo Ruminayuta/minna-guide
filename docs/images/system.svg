@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 728" width="1200" height="728" role="img" aria-label="システム構成" font-family="Segoe UI, Yu Gothic UI, Hiragino Sans, Meiryo, sans-serif"><title>システム構成</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#82769e"/></marker></defs>
+<rect x="0" y="0" width="1200" height="728" rx="15" fill="#faf9ff" stroke="none" stroke-width="2"/>
+<path d="M46 0h27v57L59 46 46 57Z" fill="#7048c2"/>
+<text x="91" y="48" text-anchor="start" font-size="19" fill="#6441b4" font-weight="700">みんなで育てる説明書</text>
+<text x="46" y="105" text-anchor="start" font-size="36" fill="#261d44" font-weight="700">システム構成</text>
+<text x="1152" y="48" text-anchor="end" font-size="17" fill="#6441b4" font-weight="700">01   /   SYSTEM</text>
+<rect x="40" y="148" width="308" height="360" rx="15" fill="#fff" stroke="#d7cef1" stroke-width="2"/>
+<rect x="421" y="148" width="358" height="360" rx="15" fill="#30224f" stroke="none" stroke-width="2"/>
+<rect x="852" y="148" width="308" height="360" rx="15" fill="#fff" stroke="#bfded8" stroke-width="2"/>
+<text x="66" y="200" text-anchor="start" font-size="27" fill="#261d44" font-weight="700">ブラウザー</text>
+<text x="66" y="235" text-anchor="start" font-size="19" fill="#665e79" font-weight="400">HTML / CSS / JavaScript</text>
+<text x="66" y="300" text-anchor="start" font-size="21" fill="#261d44" font-weight="700">ガイドを読む・作る</text>
+<text x="66" y="334" text-anchor="start" font-size="18" fill="#665e79" font-weight="400">言葉や写真を選んで質問</text>
+<text x="66" y="403" text-anchor="start" font-size="21" fill="#261d44" font-weight="700">端末内の処理</text>
+<text x="66" y="437" text-anchor="start" font-size="18" fill="#665e79" font-weight="400">計算・タイマー・入力確認</text>
+<text x="449" y="200" text-anchor="start" font-size="27" fill="white" font-weight="700">Java 21</text>
+<text x="449" y="235" text-anchor="start" font-size="19" fill="#cdbfea" font-weight="400">Spring Boot / Thymeleaf</text>
+<text x="449" y="300" text-anchor="start" font-size="21" fill="#f6eaff" font-weight="700">Spring Security</text>
+<text x="449" y="334" text-anchor="start" font-size="18" fill="#e5dcff" font-weight="400">ログイン・権限・CSRF対策</text>
+<text x="449" y="403" text-anchor="start" font-size="21" fill="#f6eaff" font-weight="700">業務処理</text>
+<text x="449" y="437" text-anchor="start" font-size="18" fill="#e5dcff" font-weight="400">版管理・質問・回答・集計</text>
+<text x="879" y="200" text-anchor="start" font-size="27" fill="#261d44" font-weight="700">データベース</text>
+<text x="879" y="235" text-anchor="start" font-size="19" fill="#665e79" font-weight="400">SQL / JDBC</text>
+<text x="879" y="300" text-anchor="start" font-size="21" fill="#261d44" font-weight="700">H2</text>
+<text x="879" y="334" text-anchor="start" font-size="18" fill="#665e79" font-weight="400">デモはメモリ、通常はファイル</text>
+<text x="879" y="403" text-anchor="start" font-size="21" fill="#261d44" font-weight="700">PostgreSQL 17</text>
+<text x="879" y="437" text-anchor="start" font-size="18" fill="#665e79" font-weight="400">別環境で動作と復元を検証</text>
+<path d="M354 305H413" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<path d="M415 363H356" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="385" y="281" text-anchor="middle" font-size="17" fill="#665e79" font-weight="600">HTTP</text>
+<path d="M785 305H844" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<path d="M846 363H787" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="816" y="281" text-anchor="middle" font-size="17" fill="#665e79" font-weight="600">SQL</text>
+<rect x="40" y="552" width="1120" height="132" rx="15" fill="#e8f6f2" stroke="none" stroke-width="2"/>
+<text x="65" y="594" text-anchor="start" font-size="21" fill="#176e65" font-weight="700">任意の通知機能</text>
+<text x="65" y="636" text-anchor="start" font-size="21" fill="#261d44" font-weight="600">回答待ちを確認　→　ブラウザーの配信サービス　→　許可した端末</text>
+<text x="1132" y="593" text-anchor="end" font-size="18" fill="#176e65" font-weight="700">初期設定では外部配信なし</text>
+<text x="1132" y="637" text-anchor="end" font-size="17" fill="#665e79" font-weight="400">質問文・ガイド名は送信しない</text>
+</svg>

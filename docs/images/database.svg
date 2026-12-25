@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1050" width="1200" height="1050" role="img" aria-label="ガイドの版と質問のつながり" font-family="Segoe UI, Yu Gothic UI, Hiragino Sans, Meiryo, sans-serif"><title>ガイドの版と質問のつながり</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#82769e"/></marker></defs>
+<rect x="0" y="0" width="1200" height="1050" rx="15" fill="#faf9ff" stroke="none" stroke-width="2"/>
+<path d="M46 0h27v57L59 46 46 57Z" fill="#7048c2"/>
+<text x="91" y="48" text-anchor="start" font-size="19" fill="#6441b4" font-weight="700">みんなで育てる説明書</text>
+<text x="46" y="105" text-anchor="start" font-size="36" fill="#261d44" font-weight="700">ガイドの版と質問のつながり</text>
+<text x="1152" y="48" text-anchor="end" font-size="17" fill="#6441b4" font-weight="700">02   /   DATABASE</text>
+<text x="1150" y="102" text-anchor="end" font-size="18" fill="#665e79" font-weight="400">主要テーブル  /  主キーを色付きで表示</text>
+<rect x="40" y="150" width="326" height="200" rx="15" fill="#fff" stroke="#d9d1ed" stroke-width="2"/>
+<text x="59" y="188" text-anchor="start" font-size="23" fill="#6441b4" font-weight="700">members</text>
+<text x="346" y="187" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">会員</text>
+<rect x="58" y="205" width="290" height="48" rx="8" fill="#f1edff" stroke="none" stroke-width="2"/>
+<text x="70" y="235" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">username</text>
+<text x="60" y="286" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">password_hash</text>
+<text x="60" y="321" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">投稿者・読者の識別</text>
+<rect x="437" y="150" width="326" height="200" rx="15" fill="#fff" stroke="#d9d1ed" stroke-width="2"/>
+<text x="456" y="188" text-anchor="start" font-size="23" fill="#6441b4" font-weight="700">guides</text>
+<text x="743" y="187" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">ガイド</text>
+<rect x="455" y="205" width="290" height="48" rx="8" fill="#f1edff" stroke="none" stroke-width="2"/>
+<text x="467" y="235" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">id</text>
+<text x="457" y="286" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">author  /  revision  /  access_mode</text>
+<text x="457" y="321" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">最新版と現在の閲覧範囲</text>
+<rect x="834" y="150" width="326" height="200" rx="15" fill="#fff" stroke="#d9d1ed" stroke-width="2"/>
+<text x="853" y="188" text-anchor="start" font-size="23" fill="#6441b4" font-weight="700">editions</text>
+<text x="1140" y="187" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">各版</text>
+<rect x="852" y="205" width="290" height="48" rx="8" fill="#f1edff" stroke="none" stroke-width="2"/>
+<text x="864" y="235" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">guide_id  +  revision</text>
+<text x="854" y="286" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">title  /  published  /  access_mode</text>
+<text x="854" y="321" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">保存時点のタイトルと閲覧範囲</text>
+<rect x="834" y="438" width="326" height="200" rx="15" fill="#fff" stroke="#d9d1ed" stroke-width="2"/>
+<text x="853" y="476" text-anchor="start" font-size="23" fill="#6441b4" font-weight="700">steps</text>
+<text x="1140" y="475" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">手順</text>
+<rect x="852" y="493" width="290" height="48" rx="8" fill="#f1edff" stroke="none" stroke-width="2"/>
+<text x="864" y="523" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">guide_id + revision + position_no</text>
+<text x="854" y="574" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">heading  /  body  /  tools</text>
+<text x="854" y="609" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">版ごとの順番・本文・道具</text>
+<rect x="437" y="438" width="326" height="200" rx="15" fill="#fff" stroke="#b5d9d1" stroke-width="2"/>
+<text x="456" y="476" text-anchor="start" font-size="23" fill="#176e65" font-weight="700">questions</text>
+<text x="743" y="475" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">質問</text>
+<rect x="455" y="493" width="290" height="48" rx="8" fill="#e9f6f1" stroke="none" stroke-width="2"/>
+<text x="467" y="523" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">id</text>
+<text x="457" y="574" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">guide_id  /  revision  /  position_no</text>
+<text x="457" y="609" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">start_at・end_at で位置を記録</text>
+<rect x="40" y="438" width="326" height="200" rx="15" fill="#fff" stroke="#b5d9d1" stroke-width="2"/>
+<text x="59" y="476" text-anchor="start" font-size="23" fill="#176e65" font-weight="700">messages</text>
+<text x="346" y="475" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">回答・返信</text>
+<rect x="58" y="493" width="290" height="48" rx="8" fill="#e9f6f1" stroke="none" stroke-width="2"/>
+<text x="70" y="523" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">id</text>
+<text x="60" y="574" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">question_id  /  author  /  kind</text>
+<text x="60" y="609" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">pinned と best は別の項目</text>
+<rect x="40" y="726" width="326" height="200" rx="15" fill="#fff" stroke="#b5d9d1" stroke-width="2"/>
+<text x="59" y="764" text-anchor="start" font-size="23" fill="#176e65" font-weight="700">notes</text>
+<text x="346" y="763" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">採用した補足</text>
+<rect x="58" y="781" width="290" height="48" rx="8" fill="#e9f6f1" stroke="none" stroke-width="2"/>
+<text x="70" y="811" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">message_id</text>
+<text x="60" y="862" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">body  /  created</text>
+<text x="60" y="897" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">元の回答にひも付けて表示</text>
+<rect x="437" y="726" width="326" height="200" rx="15" fill="#fff" stroke="#b5d9d1" stroke-width="2"/>
+<text x="456" y="764" text-anchor="start" font-size="23" fill="#176e65" font-weight="700">question_links</text>
+<text x="743" y="763" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">再配置</text>
+<rect x="455" y="781" width="290" height="48" rx="8" fill="#e9f6f1" stroke="none" stroke-width="2"/>
+<text x="467" y="811" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">copy_id</text>
+<text x="457" y="862" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">source_id  /  original_id  /  revision</text>
+<text x="457" y="897" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">元とコピーを質問IDで結ぶ</text>
+<rect x="834" y="726" width="326" height="200" rx="15" fill="#fff" stroke="#d9d1ed" stroke-width="2"/>
+<text x="853" y="764" text-anchor="start" font-size="23" fill="#6441b4" font-weight="700">progress</text>
+<text x="1140" y="763" text-anchor="end" font-size="17" fill="#665e79" font-weight="600">進捗</text>
+<rect x="852" y="781" width="290" height="48" rx="8" fill="#f1edff" stroke="none" stroke-width="2"/>
+<text x="864" y="811" text-anchor="start" font-size="17" fill="#261d44" font-weight="700">手順の主キー  +  username</text>
+<text x="854" y="862" text-anchor="start" font-size="17" fill="#261d44" font-weight="400">done  /  tried  /  changed</text>
+<text x="854" y="897" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">読者単位で完了・再挑戦を記録</text>
+<path d="M367 253H431" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="401" y="236" text-anchor="middle" font-size="17" fill="#665e79" font-weight="600">1 : N</text>
+<path d="M764 253H828" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="798" y="236" text-anchor="middle" font-size="17" fill="#665e79" font-weight="600">1 : N</text>
+<path d="M995 351V432" stroke="#82769e" fill="none" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<text x="1011" y="400" text-anchor="start" font-size="17" fill="#665e79" font-weight="600">1 : N</text>
+<path d="M833 538H770" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="798" y="522" text-anchor="middle" font-size="17" fill="#665e79" font-weight="600">1 : N</text>
+<path d="M436 538H373" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="401" y="522" text-anchor="middle" font-size="17" fill="#665e79" font-weight="600">1 : N</text>
+<path d="M202 639V720" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="217" y="690" text-anchor="start" font-size="17" fill="#665e79" font-weight="600">1 : 0..1</text>
+<path d="M600 639V720" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="615" y="690" text-anchor="start" font-size="17" fill="#665e79" font-weight="600">コピー元  1 : N</text>
+<path d="M996 639V720" stroke="#82769e" fill="none" stroke-width="2.5"  marker-end="url(#a)"/>
+<text x="1011" y="690" text-anchor="start" font-size="17" fill="#665e79" font-weight="600">1 : N</text>
+<text x="44" y="980" text-anchor="start" font-size="19" fill="#261d44" font-weight="600">矢印は親から子を示します。破線は版番号による論理的な対応です。</text>
+<text x="44" y="1016" text-anchor="start" font-size="17" fill="#665e79" font-weight="400">質問と回答の author、進捗の username は会員を参照します。補助テーブルと詳細な制約は schema.sql を参照してください。</text>
+</svg>

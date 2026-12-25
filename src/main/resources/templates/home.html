@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('ガイドを探す')}"></head>
+<body>
+<header th:replace="~{common :: top}"></header>
+<main>
+<section class="hero" th:unless="${mine}">
+<div>
+<span class="eyebrow">みんなで育てる説明書</span>
+<h1>みんなの疑問から、<br>育つガイド。</h1>
+<p>わからない言葉を選んで質問。<br>集まった答えが、次の人の道しるべに。</p>
+<div class="actions"><a class="primary" href="#search">ガイドを探す ↓</a><a class="btn" href="/write">作ってみる</a></div>
+<a th:if="${showExample}" class="example-link" href="/example/impact">作成者の「改善の記録」を試す ↗</a>
+</div>
+<img src="/assets/book.svg" alt="">
+</section>
+<section th:if="${mine}">
+<h1>マイページ</h1>
+<div class="actions"><a th:href="@{/u/{p}(p=${who})}" th:text="${who+' のプロフィール'}"></a><a class="primary" href="/write">下書き・新規作成</a>
+<form method="post" th:action="@{/logout}"><button>ログアウト</button></form></div>
+<a th:if="${admin}" href="/admin">通報と運営の記録</a>
+<section class="toolbox" id="waiting">
+<h2 th:text="${'回答待ち　'+waiting.size()+'件'}"></h2>
+<p th:if="${waiting.empty}">現在、あなたのガイドに回答待ちの質問はありません。</p>
+<p th:each="w:${waiting}"><small th:text="${w.title+' ／ '+w.phrase}"></small><br>
+<a th:href="${'/g/'+w.guideId+'#q-'+w.id}" th:text="${w.body}"></a></p>
+<details><summary>回答待ちの通知設定</summary>
+<p>このサイトを開いているとき、日本時間の9時から21時前までに1日1回までお知らせします。通知にはガイド名や質問文を表示しません。</p>
+<button type="button" id="remind" hidden>この端末で通知を受け取る</button>
+<p id="reminder-state" role="status"></p>
+<div id="background" hidden>
+<h3>サイトを閉じている間の通知</h3>
+<p>毎日18時ごろ（日本時間）、回答待ちがある日に1回だけお知らせします。設定できるのは1アカウントにつき1台です。通知用の宛先をこのサイトに保存し、ブラウザーの配信サービスを利用します。共有端末ではオンにしないでください。</p>
+<button id="background-toggle" type="button"></button>
+<p id="background-status" role="status"></p></div>
+<script src="/assets/background.js" defer></script>
+</details></section>
+<details th:if="${!trash.empty}" class="box">
+<summary th:text="${'ごみ箱　'+trash.size()+'件'}"></summary>
+<form class="line" th:each="g:${trash}" method="post" th:action="@{/g/{id}/recover(id=${g.id})}">
+<strong th:text="${g.title}"></strong><button>自分だけに復元</button></form>
+</details>
+<div class="mine-grid">
+<details open><summary>お知らせ</summary>
+<p th:if="${notifications.empty}">お知らせはまだありません。</p>
+<form th:each="n:${notifications}" method="post" th:action="@{/mine/notice/{id}/remove(id=${n.id})}">
+<small th:text="${n.label}"></small><br>
+<a th:href="${'/g/'+n.guideId+'#q-'+n.anchor}" th:text="${n.title}"></a>
+<span data-remove="お知らせを削除" data-effect="このお知らせだけを消します。元の投稿は残ります。"></span></form></details>
+<details open><summary>最近開いた手順</summary>
+<p th:if="${recent.empty}">読んだ手順から再開できます。</p>
+<form th:each="s:${recent}" method="post" th:action="@{/mine/recent/{id}/remove(id=${s.guideId})}">
+<small th:text="${'手順 '+s.positionNo+(s.done?'　完了':'　途中')}"></small><br>
+<a th:href="${'/g/'+s.guideId+'#step-'+s.positionNo}" th:text="${s.title}"></a>
+<input type="hidden" name="revision" th:value="${s.revision}"><input type="hidden" name="position" th:value="${s.positionNo}">
+<span data-remove="履歴を削除" data-effect="自分のこの手順の閲覧履歴と完了記録が消えます。ガイドは残ります。"></span></form></details>
+<details><summary th:text="${'お気に入り　'+stars.size()+'件'}"></summary>
+<p th:each="g:${stars}"><a th:href="${'/g/'+g.id}" th:text="${g.title}"></a></p></details>
+<details><summary>フォロー中の新着</summary>
+<p th:if="${feed.empty}">フォローした人の公開ガイドがここに並びます。</p>
+<p th:each="g:${feed}"><a th:href="${'/g/'+g.id}" th:text="${g.title}"></a></p></details>
+<details><summary th:text="${'非表示にした投稿　'+hidden.size()+'件'}"></summary>
+<form class="line" th:each="mid,i:${hidden}" method="post" th:action="@{/restore}">
+<small th:text="${mid.title+' ／ 第'+mid.revision+'版・手順'+mid.positionNo+'（'+i.count+'）'}"></small>
+<button name="message" th:value="${mid.id}">再表示する</button></form></details>
+<details><summary>ブロックしたユーザー</summary>
+<p th:each="person:${blocks}"><a th:href="@{/u/{p}(p=${person})}" th:text="${person}"></a></p></details>
+</div>
+</section>
+<section class="shelf">
+<form th:unless="${mine}" action="/" id="search">
+<div class="search"><span aria-hidden="true">⌕</span>
+<input name="q" th:value="${q}" type="search" maxlength="100" placeholder="ガイド名や困りごとで検索" aria-label="ガイド名や困りごと">
+<button class="primary" name="topic" th:value="${topic}">検索</button></div>
+<div class="filters">
+<button name="topic" value="" th:classappend="${topic=='' ? 'active':''}">すべて</button>
+<button th:each="item:${topics}" name="topic" th:value="${item}" th:text="${item}" th:classappend="${topic==item?'active':''}"></button>
+</div></form>
+<div class="line"><h2 th:text="${mine==true?'作成・招待されたガイド':'ガイド一覧'}"></h2><small>役に立った順</small></div>
+<p class="box" th:if="${guides.empty}" th:text="${mine==true?'まだガイドがありません。':'該当するガイドがありません。別の言葉で検索してみてください。'}"></p>
+<a class="tile" th:each="g:${guides}" th:href="@{/g/{id}(id=${g.id},q=${q})}" th:attr="data-topic=${g.topic}">
+<i></i><div><small th:text="${g.topic+'　／　'+g.author}"></small>
+<small th:if="${mine}" th:switch="${g.accessMode}">
+<span th:case="'PRIVATE'">自分だけ</span><span th:case="'PUBLIC'">一般公開</span>
+<span th:case="'INVITE'">招待制</span><span th:case="'LINK'">リンク限定</span></small>
+<h3 th:text="${g.title}"></h3><span th:text="${g.summary}"></span></div>
+<small th:text="${'役に立った '+g.likes}"></small><b>↗</b></a>
+</section></main>
+<footer>みんなで育てる説明書　／　ローカル版</footer>
+
+</body></html>

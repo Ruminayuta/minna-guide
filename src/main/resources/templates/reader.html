@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('ガイドを読む')}"></head>
+<body>
+<header th:replace="~{common :: top}"></header>
+<main>
+<article class="paper" id="reader" th:attr="data-id=${guide.id},data-who=${who},data-author=${guide.author},data-rev=${rev},data-live=${latest}">
+<script id="progress" type="application/json" th:inline="javascript">/*[[${progress}]]*/ []</script>
+<script id="threads" type="application/json" th:inline="javascript">/*[[${threads}]]*/ []</script>
+<div class="line"><a th:href="@{/u/{name}(name=${guide.author})}" th:text="${guide.topic+'　／　'+guide.author}"></a>
+<a th:if="${who==guide.author}" th:href="@{/stats/{id}(id=${guide.id},version=${rev})}">改善の記録</a>
+<a th:if="${who==guide.author and rev==latest}" th:href="${'/edit/'+guide.id}">編集する</a></div>
+<h1 th:text="${guide.title}"></h1><p th:text="${guide.summary}"></p>
+<form th:if="${who==guide.author and rev==latest}" method="post" th:action="@{/g/{id}/trash(id=${guide.id})}">
+<input type="hidden" name="revision" th:value="${rev}">
+<span data-remove="ガイドを削除" data-effect="ガイド全体をごみ箱に移します。共有リンクと招待は無効になります。質問や回答は残り、マイページから自分だけが見られる状態で復元できます。"></span>
+</form>
+<label th:if="${share!=null}">共有用リンク（このリンクを知る人が閲覧できます）
+<input id="share" readonly th:value="${'/s/'+share}"></label>
+<p><small id="track" th:text="${track}"></small></p>
+<div class="actions"><button th:if="${rev==latest}" id="helpful" th:attr="aria-pressed=${liked}" th:text="${'役に立った '+guide.likes}"></button>
+<form th:if="${who!=''}" method="post" th:action="@{/star/{id}(id=${guide.id})}">
+<button name="add" th:value="${!star}" th:text="${star?'★ お気に入り解除':'☆ お気に入り'}"></button></form>
+<details th:if="${history.size()>1}"><summary th:text="${'履歴・第'+rev+'版'}"></summary>
+<label><input id="minor" type="checkbox"> 小さな修正もすべて見る</label>
+<div th:each="c:${changes}" class="revision" th:attr="data-minor=${c.minor}" th:hidden="${c.minor}">
+<a th:href="${'/g/'+guide.id+'?version='+c.revision}" th:text="${'第'+c.revision+'版'}"></a>
+<small th:text="${#temporals.format(c.published,'yyyy/MM/dd HH:mm')}"></small>
+<p th:text="${c.places}"></p><small th:text="${c.reason}"></small></div></details></div>
+<p class="box" th:text="${rev==latest?'気になる言葉をタップすると、質問が開きます。複数の言葉はドラッグ、または「範囲指定」で始点と終点を選びます。':'過去の版です。質問と回答は閲覧専用です。'}"></p>
+<details id="transfer" class="box" th:if="${previous!=null and !previous.empty}">
+<summary>旧版の質問を付け直す</summary>
+<label>① 引き継ぐ質問を選択
+<select id="source">
+<option value="">選択してください</option>
+<option th:each="p:${previous}" th:value="${p.id}" th:text="${'第'+p.revision+'版「'+p.phrase+'」 '+p.body}"></option>
+</select></label>
+② 新しい本文で言葉を選び、質問欄の「ここに付け直す」を押してください。旧版の記録は残ります。公開範囲を広げる質問は候補に出ません。
+</details>
+<section class="part" th:each="s:${steps}" th:id="${'step-'+s.positionNo}" th:attr="data-n=${s.positionNo},data-seconds=${s.seconds},data-tools=${s.tools}">
+<small th:text="${'手順 '+s.positionNo}"></small><h2 th:text="${s.heading}"></h2>
+<p class="sentence" th:text="${s.body}"></p><div class="notes"></div>
+<div class="actions tools"></div><div class="panel" hidden></div>
+</section>
+<p id="feedback" role="alert"></p>
+</article><aside id="timer" hidden></aside></main>
+<footer>みんなで育てる説明書　／　ローカル版</footer>
+<script src="/assets/photo.js" defer></script>
+<script src="/assets/tools.js" defer></script>
+<script src="/assets/reader.js" defer></script>
+</body></html>

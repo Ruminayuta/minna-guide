@@ -1,0 +1,9 @@
+self.addEventListener('push',event=>{
+  event.waitUntil(self.registration.showNotification('みんなで育てる説明書',{
+    body:'回答待ちの質問があります。',tag:'guide-waiting',silent:true
+  }));
+});
+self.addEventListener('notificationclick',event=>{
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow('/waiting'));
+});
