@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなで育てる説明書 ｜ 体験版</title>
+<link rel="stylesheet" href="./trial/style.css">
+<style>
+nav{gap:12px}
+.tip{padding:14px 18px;border-radius:10px;background:#edf7f5;color:#10564d;margin:16px 0}
+.tip p,footer p{margin:0}.thread{margin:20px 0;padding-top:16px;border-top:1px solid var(--line)}
+.sentence button{padding:0 1px;font:inherit;color:inherit;border:0;white-space:pre-wrap}
+.sentence button.marked{color:var(--red);background:#ffedef;border-bottom:2px solid}
+.sentence button.selected{background:#d9eaff}
+.tile{grid-template-columns:20px 1fr auto;width:100%;text-align:left}
+meter{width:100%;height:22px;accent-color:var(--teal)}
+footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#notice:not(:empty){padding:12px;background:#fff0dc}
+.hero h1{white-space:pre-line}
+.sentence button:hover{background:#d9eaff}
+.thread button,.part>button,form>button{margin:4px 6px 4px 0}
+@media(max-width:760px){.hero img{display:none}nav{flex-wrap:wrap;padding-block:8px}.viz{display:none}.brand{width:100%}}
+
+.how{margin:32px auto;max-width:940px}
+.how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0;counter-reset:num;list-style:none}
+.how li{border-top:2px solid #c9b8ef;padding:14px 0;counter-increment:num}
+.how li::before{content:counter(num);display:inline-grid;place-items:center;width:26px;height:26px;background:#63408d;color:white;border-radius:50%;margin-right:9px}
+.how p{margin:7px 0;color:#514865}
+.guideHint{color:#514865;font-size:14px;margin:8px 0 16px}
+button.restricted,.withdraw summary.restricted{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:100%;padding:9px 12px;line-height:1.5}
+.withdraw summary.restricted{border:1px solid currentColor;border-radius:9px;cursor:pointer}
+.withdraw summary.restricted::before{display:none}
+.restricted .badge{white-space:nowrap}
+.restricted .badge{font-size:13px;font-weight:bold;padding:3px 9px;background:#fff1cd;color:#78450a;border-radius:6px}
+
+.example{color:#15594c;font-weight:600}
+@media(max-width:760px){.how ol{grid-template-columns:1fr;gap:0}.how{margin:20px 0}.brand{width:auto}}
+.paper details>summary{cursor:pointer}.paper .tip button,.paper section>button{margin:6px}
+@media(max-width:530px){nav .brand{width:100%}}
+</style>
+<header><nav><a href="#home" class="brand"><i></i>みんなで育てる説明書</a>
+<span class="viz">体験版</span><button id="mine">マイページ</button><button id="new">＋ 作成</button></nav></header>
+<main><div id="notice" role="alert"></div><div id="view"></div><aside id="timer" hidden></aside></main>
+<footer>体験用データはこのブラウザ内だけに保存されます。個人情報は入力しないでください。
+<button id="reset">体験をリセット</button><a href="https://github.com/Ruminayuta/minna-guide">Java版のコードを見る</a></footer>
+<script src="./trial/common.js"></script><script src="./trial/photo.js"></script><script src="./trial/tools.js"></script><script src="./trial/builder.js"></script><script src="./trial/app.js"></script></html>
